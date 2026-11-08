@@ -1,0 +1,81 @@
+<!-- templates/index.html - الصفحة الرئيسية -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة خالد سلمان الرقمية</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <!-- ضع هنا كود الواجهة الأمامية الكامل (الكود الذي كتبته سابقاً) -->
+    <!-- مع تعديل الروابط لتستخدم Flask -->
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // ===== ربط الواجهة الأمامية مع Flask Backend =====
+
+        // تحميل الكورسات من الخادم
+        async function loadCoursesFromServer() {
+            try {
+                const response = await fetch('/api/courses');
+                const courses = await response.json();
+                // استخدم هذه البيانات لعرض الكورسات
+                console.log('الكورسات المحملة:', courses);
+            } catch (e) {
+                console.error('خطأ في تحميل الكورسات:', e);
+            }
+        }
+
+        // تسجيل اشتراك جديد
+        async function subscribeToServer(data) {
+            try {
+                const response = await fetch('/api/subscribe', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showToast(result.message);
+                    // فتح واتساب
+                    const waUrl = 'https://wa.me/967783701365?text=' +
+                        encodeURIComponent('🔔 اشتراك جديد:\n👤 ' + data.name +
+                        '\n📧 ' + data.email + '\n📱 ' + data.phone);
+                    window.open(waUrl, '_blank');
+                }
+                return result;
+            } catch (e) {
+                showToast('خطأ في الاتصال بالخادم', 'error');
+            }
+        }
+
+        // تحميل التعليقات
+        async function loadCommentsFromServer() {
+            const response = await fetch('/api/comments');
+            return await response.json();
+        }
+
+        // إضافة تعليق
+        async function addCommentToServer(data) {
+            const response = await fetch('/api/comments', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            return await response.json();
+        }
+
+        // تحميل عند بدء الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCoursesFromServer();
+            AOS.init({duration: 800, once: true});
+        });
+    </script>
+</body>
+</html>

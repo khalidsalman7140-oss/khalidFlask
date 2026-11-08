@@ -1,0 +1,188 @@
+<!-- templates/admin.html - صفحة الإدارة -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - منصة خالد سلمان</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="max-w-7xl mx-auto p-8">
+        <h1 class="text-3xl font-bold mb-8 text-gradient">🛡️ لوحة التحكم الإدارية</h1>
+
+        <!-- رفع فيديو -->
+        <div class="glass-card mb-8">
+            <h2 class="text-xl font-bold mb-4">📹 رفع فيديو لكورس</h2>
+            <form id="uploadVideoForm" class="space-y-4">
+                <select id="videoCourseId" class="form-input">
+                    <option value="">اختر الكورس</option>
+                </select>
+                <input type="number" id="videoEpisode" placeholder="رقم الحلقة" class="form-input">
+                <input type="file" id="videoFile" accept="video/*" class="form-input">
+                <button type="submit" class="btn btn-primary">رفع الفيديو</button>
+            </form>
+            <div id="uploadProgress" class="hidden mt-4">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="uploadProgressBar" style="width:0%"></div>
+                </div>
+                <p id="uploadStatus" class="text-sm mt-2">جاري الرفع...</p>
+            </div>
+        </div>
+
+        <!-- رفع صورة -->
+        <div class="glass-card mb-8">
+            <h2 class="text-xl font-bold mb-4">🖼️ رفع صورة</h2>
+            <form id="uploadImageForm">
+                <input type="file" id="imageFile" accept="image/*" class="form-input">
+                <button type="submit" class="btn btn-primary mt-4">رفع الصورة</button>
+            </form>
+        </div>
+
+        <!-- توليد محتوى بالذكاء الاصطناعي -->
+        <div class="glass-card mb-8">
+            <h2 class="text-xl font-bold mb-4">🤖 توليد محتوى بالذكاء الاصطناعي</h2>
+            <div class="space-y-4">
+                <textarea id="aiPrompt" rows="3" placeholder="اكتب وصف الصورة أو الفيديو المطلوب..." class="form-textarea"></textarea>
+                <div class="flex gap-4">
+                    <button onclick="generateAIImage()" class="btn btn-primary">🖼️ توليد صورة</button>
+                    <button onclick="generateAIVideo()" class="btn btn-secondary">🎬 توليد فيديو</button>
+                </div>
+                <div id="aiResult" class="mt-4"></div>
+            </div>
+        </div>
+
+        <!-- إحصائيات -->
+        <div class="grid grid-cols-4 gap-4 mb-8" id="adminStats">
+            <div class="glass-card text-center">
+                <div class="text-3xl font-black text-gradient" id="statSubscribers">0</div>
+                <div class="text-sm text-muted">مشترك</div>
+            </div>
+            <div class="glass-card text-center">
+                <div class="text-3xl font-black text-gradient" id="statCourses">0</div>
+                <div class="text-sm text-muted">كورس</div>
+            </div>
+            <div class="glass-card text-center">
+                <div class="text-3xl font-black text-gradient" id="statComments">0</div>
+                <div class="text-sm text-muted">تعليق</div>
+            </div>
+            <div class="glass-card text-center">
+                <div class="text-3xl font-black text-gradient" id="statUploads">0</div>
+                <div class="text-sm text-muted">ملف مرفوع</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // رفع فيديو
+        document.getElementById('uploadVideoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('video', document.getElementById('videoFile').files[0]);
+            formData.append('course_id', document.getElementById('videoCourseId').value);
+            formData.append('episode_num', document.getElementById('videoEpisode').value);
+
+            document.getElementById('uploadProgress').classList.remove('hidden');
+
+            try {
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', '/api/upload/video');
+
+                xhr.upload.addEventListener('progress', (e) => {
+                    if (e.lengthComputable) {
+                        const pct = Math.round((e.loaded / e.total) * 100);
+                        document.getElementById('uploadProgressBar').style.width = pct + '%';
+                        document.getElementById('uploadStatus').textContent = `جاري الرفع: ${pct}%`;
+                    }
+                });
+
+                xhr.onload = () => {
+                    const result = JSON.parse(xhr.responseText);
+                    if (result.success) {
+                        document.getElementById('uploadStatus').textContent = '✅ تم الرفع بنجاح!';
+                        document.getElementById('uploadStatus').style.color = '#10B981';
+                    }
+                };
+
+                xhr.send(formData);
+            } catch (err) {
+                document.getElementById('uploadStatus').textContent = '❌ خطأ في الرفع';
+                document.getElementById('uploadStatus').style.color = '#EF4444';
+            }
+        });
+
+        // رفع صورة
+        document.getElementById('uploadImageForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('image', document.getElementById('imageFile').files[0]);
+
+            const response = await fetch('/api/upload/image', {method: 'POST', body: formData});
+            const result = await response.json();
+            alert(result.success ? '✅ تم رفع الصورة' : '❌ فشل الرفع');
+        });
+
+        // توليد صورة بالذكاء الاصطناعي
+        async function generateAIImage() {
+            const prompt = document.getElementById('aiPrompt').value;
+            if (!prompt) { alert('أدخل وصف الصورة'); return; }
+
+            document.getElementById('aiResult').innerHTML = '<p class="text-center">🤖 جاري التوليد...</p>';
+
+            const response = await fetch('/api/ai/generate-image', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({prompt})
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                document.getElementById('aiResult').innerHTML = `
+                    <div class="text-center">
+                        <img src="${result.path}" class="max-w-full rounded-lg" />
+                        <p class="mt-2 text-sm text-muted">${result.message}</p>
+                    </div>`;
+            }
+        }
+
+        // توليد فيديو بالذكاء الاصطناعي
+        async function generateAIVideo() {
+            const prompt = document.getElementById('aiPrompt').value;
+            if (!prompt) { alert('أدخل وصف الفيديو'); return; }
+
+            document.getElementById('aiResult').innerHTML = '<p class="text-center">🎬 جاري التوليد... قد يستغرق بضع دقائق</p>';
+
+            const response = await fetch('/api/ai/generate-video', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({prompt})
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                document.getElementById('aiResult').innerHTML = `
+                    <div class="text-center">
+                        <video controls class="max-w-full rounded-lg">
+                            <source src="${result.path}" type="video/mp4">
+                        </video>
+                        <p class="mt-2 text-sm text-muted">${result.message}</p>
+                    </div>`;
+            }
+        }
+
+        // تحميل الإحصائيات
+        async function loadAdminStats() {
+            const response = await fetch('/api/admin/stats');
+            const stats = await response.json();
+            document.getElementById('statSubscribers').textContent = stats.subscribers;
+            document.getElementById('statCourses').textContent = stats.courses;
+            document.getElementById('statComments').textContent = stats.comments;
+            document.getElementById('statUploads').textContent = stats.uploads;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAdminStats);
+    </script>
+</body>
+</html>

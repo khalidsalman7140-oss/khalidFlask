@@ -1,0 +1,1267 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل بناء منصة خالد سلمان - Flask Backend + AI Generator</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#0a0a1a;color:#fff;line-height:1.8}
+code{font-family:'Fira Code',monospace;background:rgba(108,99,255,0.15);padding:2px 8px;border-radius:6px;color:#8B83FF;font-size:0.9em}
+pre{background:#12122a;border:1px solid rgba(108,99,255,0.2);border-radius:16px;padding:24px;overflow-x:auto;margin:16px 0;position:relative}
+pre code{background:none;padding:0;color:#e0e0f0;font-size:0.85rem;line-height:1.7}
+.copy-btn{position:absolute;top:12px;left:12px;background:rgba(108,99,255,0.2);border:1px solid rgba(108,99,255,0.3);color:#8B83FF;padding:6px 16px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:0.8rem;transition:all 0.3s}
+.copy-btn:hover{background:var(--primary);color:#fff}
+.step-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px;margin-bottom:24px;transition:all 0.3s}
+.step-card:hover{border-color:rgba(108,99,255,0.5);box-shadow:0 0 20px rgba(108,99,255,0.15)}
+.step-number{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#6C63FF,#00D9FF);color:#fff;font-weight:900;font-size:1.2rem;margin-bottom:16px}
+.file-tree{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;font-family:'Fira Code',monospace;font-size:0.85rem}
+.file-tree .folder{color:#F59E0B}
+.file-tree .file{color:#10B981}
+.file-tree .py{color:#6C63FF}
+.file-tree .html{color:#FF6584}
+.highlight-box{background:linear-gradient(135deg,rgba(108,99,255,0.1),rgba(0,217,255,0.1));border:1px solid rgba(108,99,255,0.3);border-radius:16px;padding:24px;margin:16px 0}
+.warning-box{background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(239,68,68,0.1));border:1px solid rgba(245,158,11,0.3);border-radius:16px;padding:24px;margin:16px 0}
+h2{font-size:1.8rem;font-weight:900;margin-bottom:24px;background:linear-gradient(135deg,#6C63FF,#00D9FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h3{font-size:1.3rem;font-weight:800;margin:24px 0 12px;color:#8B83FF}
+.container{max-width:1000px;margin:0 auto;padding:40px 20px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div style="text-align:center;margin-bottom:48px">
+<div style="font-size:4rem;margin-bottom:16px">🚀</div>
+<h1 style="font-size:2.5rem;font-weight:900;margin-bottom:8px">
+<span style="background:linear-gradient(135deg,#6C63FF,#00D9FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent">دليل بناء المنصة الكاملة</span>
+</h1>
+<p style="color:#a0a0c0;font-size:1.1rem">Flask Backend + AI Generator + Frontend | منصة خالد سلمان الرقمية</p>
+</div>
+
+<!-- ===== STEP 1: FILE STRUCTURE ===== -->
+<div class="step-card">
+<div class="step-number">1</div>
+<h2>📂 هيكل الملفات والمجلدات</h2>
+<p style="color:#a0a0c0;margin-bottom:16px">أنشئ مجلد رئيسي باسم <code>khalid_platform</code> وداخله هذا الهيكل:</p>
+<div class="file-tree">
+<div><span class="folder">📁 khalid_platform/</span></div>
+<div style="padding-right:24px"><span class="py">📄 app.py</span> ← الملف الرئيسي لـ Flask</div>
+<div style="padding-right:24px"><span class="py">📄 ai_generator.py</span> ← مولد الصور والفيديوهات بالذكاء الاصطناعي</div>
+<div style="padding-right:24px"><span class="py">📄 requirements.txt</span> ← المكتبات المطلوبة</div>
+<div style="padding-right:24px"><span class="py">📄 config.py</span> ← إعدادات المنصة</div>
+<div style="padding-right:24px"><span class="folder">📁 templates/</span></div>
+<div style="padding-right:48px"><span class="html">📄 index.html</span> ← الصفحة الرئيسية (الواجهة الأمامية)</div>
+<div style="padding-right:48px"><span class="html">📄 admin.html</span> ← صفحة الإدارة</div>
+<div style="padding-right:48px"><span class="html">📄 courses.html</span> ← صفحة الكورسات</div>
+<div style="padding-right:24px"><span class="folder">📁 static/</span></div>
+<div style="padding-right:48px"><span class="folder">📁 css/</span></div>
+<div style="padding-right:72px"><span class="html">📄 style.css</span></div>
+<div style="padding-right:48px"><span class="folder">📁 js/</span></div>
+<div style="padding-right:72px"><span class="html">📄 main.js</span></div>
+<div style="padding-right:48px"><span class="folder">📁 images/</span></div>
+<div style="padding-right:72px"><span class="html">📄 IMG-20250725-WA0007 - نسخة.jpg</span> ← صورة الخلفية</div>
+<div style="padding-right:72px"><span class="html">📄 1777552244255.jpg</span> ← صورة النبذة</div>
+<div style="padding-right:48px"><span class="folder">📁 videos/</span> ← مجلد الفيديوهات (تُرفع هنا)</div>
+<div style="padding-right:72px"><span class="html">📄 course1-ep1.mp4</span></div>
+<div style="padding-right:72px"><span class="html">📄 course1-ep2.mp4</span></div>
+<div style="padding-right:48px"><span class="folder">📁 uploads/</span> ← مجلد رفع الملفات</div>
+<div style="padding-right:24px"><span class="folder">📁 generated/</span> ← مجلد المحتوى المولد بالذكاء الاصطناعي</div>
+<div style="padding-right:48px"><span class="html">📁 images/</span></div>
+<div style="padding-right:48px"><span class="html">📁 videos/</span></div>
+<div style="padding-right:24px"><span class="folder">📁 instance/</span></div>
+<div style="padding-right:48px"><span class="html">📄 platform.db</span> ← قاعدة البيانات (يتم إنشاؤها تلقائياً)</div>
+</div>
+</div>
+
+<!-- ===== STEP 2: REQUIREMENTS ===== -->
+<div class="step-card">
+<div class="step-number">2</div>
+<h2>📦 ملف المتطلبات requirements.txt</h2>
+<p style="color:#a0a0c0;margin-bottom:16px">أنشئ ملف <code>requirements.txt</code> في المجلد الرئيسي:</p>
+<pre><code># requirements.txt - المكتبات المطلوبة
+Flask==3.0.0
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+Werkzeug==3.0.1
+python-dotenv==1.0.0
+Pillow==10.1.0
+requests==2.31.0
+opencv-python==4.8.1.78
+numpy==1.26.2
+# للذكاء الاصطناعي - اختياري
+# diffusers==0.24.0
+# torch==2.1.0
+# transformers==4.36.0</code><button class="copy-btn" onclick="copyCode(this)">نسخ</button></pre>
+<div class="highlight-box">
+<strong>📌 طريقة التثبيت:</strong><br>
+افتح terminal في مجلد المشروع واكتب:<br>
+<code>pip install -r requirements.txt</code>
+</div>
+</div>
+
+<!-- ===== STEP 3: CONFIG ===== -->
+<div class="step-card">
+<div class="step-number">3</div>
+<h2>⚙️ ملف الإعدادات config.py</h2>
+<pre><code># config.py - إعدادات المنصة
+import os
+
+class Config:
+    SECRET_KEY = os.environ.get('SECRET_KEY') or 'khalid-salman-secret-key-2026'
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///platform.db'
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), 'uploads')
+    GENERATED_FOLDER = os.path.join(os.path.dirname(__file__), 'generated')
+    VIDEOS_FOLDER = os.path.join(os.path.dirname(__file__), 'static', 'videos')
+    IMAGES_FOLDER = os.path.join(os.path.dirname(__file__), 'static', 'images')
+    MAX_CONTENT_LENGTH = 500 * 1024 * 1024  # 500MB max upload
+    ADMIN_CODE = 'khalidsalman714094812'
+    WHATSAPP_NUMBER = '967783701365'
+    ADMIN_EMAIL = 'khalidsalman7140@gmail.com'</code><button class="copy-btn" onclick="copyCode(this)">نسخ</button></pre>
+</div>
+
+<!-- ===== STEP 4: APP.PY ===== -->
+<div class="step-card">
+<div class="step-number">4</div>
+<h2>🐍 الملف الرئيسي app.py - Flask Backend</h2>
+<p style="color:#a0a0c0;margin-bottom:16px">هذا الملف يربط كل شيء: قاعدة البيانات، رفع الملفات، الكورسات، الإدارة، API للواجهة الأمامية:</p>
+<pre><code># app.py - الملف الرئيسي لمنصة خالد سلمان
+from flask import Flask, render_template, request, jsonify, redirect, url_for, send_from_directory, session, flash
+from flask_sqlalchemy import SQLAlchemy
+from werkzeug.utils import secure_filename
+from datetime import datetime
+import os
+import json
+import uuid
+from config import Config
+from ai_generator import AIGenerator
+
+# ===== تهيئة التطبيق =====
+app = Flask(__name__)
+app.config.from_object(Config)
+
+# إنشاء المجلدات المطلوبة
+for folder in [Config.UPLOAD_FOLDER, Config.GENERATED_FOLDER, Config.VIDEOS_FOLDER, Config.IMAGES_FOLDER]:
+    os.makedirs(folder, exist_ok=True)
+
+# ===== قاعدة البيانات =====
+db = SQLAlchemy(app)
+
+# ----- نماذج قاعدة البيانات -----
+class Subscriber(db.Model):
+    """جدول المشتركين"""
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    phone = db.Column(db.String(20), nullable=False)
+    country = db.Column(db.String(50), default='غير محدد')
+    plan = db.Column(db.String(20), default='free')
+    courses_unlocked = db.Column(db.Text, default='{}')
+    points = db.Column(db.Integer, default=0)
+    referral_code = db.Column(db.String(20), unique=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def to_dict(self):
+        return {
+            'id': self.id, 'name': self.name, 'email': self.email,
+            'phone': self.phone, 'country': self.country, 'plan': self.plan,
+            'points': self.points, 'created_at': self.created_at.strftime('%Y-%m-%d')
+        }
+
+class Course(db.Model):
+    """جدول الكورسات"""
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    description = db.Column(db.Text)
+    icon = db.Column(db.String(10), default='💻')
+    episodes = db.Column(db.Integer, default=10)
+    is_free = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def to_dict(self):
+        return {
+            'id': self.id, 'title': self.title, 'description': self.description,
+            'icon': self.icon, 'episodes': self.episodes, 'is_free': self.is_free
+        }
+
+class Comment(db.Model):
+    """جدول التعليقات"""
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120))
+    message = db.Column(db.Text, nullable=False)
+    replies = db.Column(db.Text, default='[]')
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+class UploadedFile(db.Model):
+    """جدول الملفات المرفوعة"""
+    id = db.Column(db.Integer, primary_key=True)
+    filename = db.Column(db.String(200), nullable=False)
+    original_name = db.Column(db.String(200), nullable=False)
+    file_type = db.Column(db.String(50))
+    course_id = db.Column(db.Integer, db.ForeignKey('course.id'))
+    uploaded_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+# إنشاء الجداول
+with app.app_context():
+    db.create_all()
+
+# ===== الكائنات المساعدة =====
+ai_gen = AIGenerator()
+
+#_allowed extensions
+ALLOWED_VIDEO_EXTENSIONS = {'mp4', 'avi', 'mov', 'mkv', 'webm'}
+ALLOWED_IMAGE_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
+
+def allowed_file(filename, allowed_ext):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in allowed_ext
+
+# ===== ROUTES - الصفحات =====
+
+@app.route('/')
+def index():
+    """الصفحة الرئيسية"""
+    courses = Course.query.all()
+    return render_template('index.html', courses=courses)
+
+@app.route('/admin')
+def admin_page():
+    """صفحة الإدارة"""
+    if not session.get('admin_logged_in'):
+        return redirect(url_for('index'))
+    return render_template('admin.html')
+
+@app.route('/courses')
+def courses_page():
+    """صفحة الكورسات"""
+    courses = Course.query.all()
+    return render_template('courses.html', courses=courses)
+
+# ===== API ROUTES - للواجهة الأمامية =====
+
+# --- اشتراك جديد ---
+@app.route('/api/subscribe', methods=['POST'])
+def api_subscribe():
+    data = request.get_json()
+    if not data or not data.get('name') or not data.get('email') or not data.get('phone'):
+        return jsonify({'success': False, 'message': 'بيانات ناقصة'}), 400
+
+    # التحقق من عدم التكرار
+    existing = Subscriber.query.filter_by(email=data['email']).first()
+    if existing:
+        return jsonify({'success': False, 'message': 'هذا البريد مسجل مسبقاً'}), 409
+
+    import random, string
+    referral_code = 'USER' + ''.join(random.choices(string.ascii_uppercase + string.digits, k=6))
+
+    subscriber = Subscriber(
+        name=data['name'],
+        email=data['email'],
+        phone=data['phone'],
+        country=data.get('country', 'غير محدد'),
+        plan=data.get('plan', 'free'),
+        referral_code=referral_code,
+        points=10
+    )
+
+    # فتح الكورسات تلقائياً للمشتركين
+    if data.get('plan') != 'free':
+        subscriber.courses_unlocked = json.dumps({str(c.id): True for c in Course.query.all()})
+
+    db.session.add(subscriber)
+    db.session.commit()
+
+    return jsonify({
+        'success': True,
+        'message': f'مرحباً {data["name"]}! تم التسجيل بنجاح',
+        'subscriber': subscriber.to_dict()
+    })
+
+# --- جلب الكورسات ---
+@app.route('/api/courses', methods=['GET'])
+def api_get_courses():
+    courses = Course.query.all()
+    return jsonify([c.to_dict() for c in courses])
+
+# --- إضافة كورس (من الإدارة) ---
+@app.route('/api/courses', methods=['POST'])
+def api_add_course():
+    if not session.get('admin_logged_in'):
+        return jsonify({'success': False, 'message': 'غير مصرح'}), 403
+
+    data = request.get_json()
+    course = Course(
+        title=data['title'],
+        description=data.get('description', ''),
+        icon=data.get('icon', '💻'),
+        episodes=data.get('episodes', 10),
+        is_free=data.get('is_free', False)
+    )
+    db.session.add(course)
+    db.session.commit()
+    return jsonify({'success': True, 'course': course.to_dict()})
+
+# --- حذف كورس ---
+@app.route('/api/courses/<int:course_id>', methods=['DELETE'])
+def api_delete_course(course_id):
+    if not session.get('admin_logged_in'):
+        return jsonify({'success': False, 'message': 'غير مصرح'}), 403
+    course = Course.query.get_or_404(course_id)
+    db.session.delete(course)
+    db.session.commit()
+    return jsonify({'success': True})
+
+# --- التعليقات ---
+@app.route('/api/comments', methods=['GET'])
+def api_get_comments():
+    comments = Comment.query.order_by(Comment.created_at.desc()).all()
+    result = []
+    for c in comments:
+        result.append({
+            'id': c.id, 'name': c.name, 'email': c.email,
+            'message': c.message, 'replies': json.loads(c.replies),
+            'created_at': c.created_at.strftime('%Y-%m-%d %H:%M')
+        })
+    return jsonify(result)
+
+@app.route('/api/comments', methods=['POST'])
+def api_add_comment():
+    data = request.get_json()
+    comment = Comment(
+        name=data['name'],
+        email=data.get('email', ''),
+        message=data['message']
+    )
+    db.session.add(comment)
+    db.session.commit()
+    return jsonify({'success': True, 'comment': comment.id})
+
+@app.route('/api/comments/<int:comment_id>/reply', methods=['POST'])
+def api_reply_comment(comment_id):
+    data = request.get_json()
+    comment = Comment.query.get_or_404(comment_id)
+    replies = json.loads(comment.replies)
+    replies.append({
+        'name': data.get('name', 'خالد سلمان'),
+        'message': data['message'],
+        'is_admin': data.get('is_admin', False),
+        'time': datetime.now().strftime('%Y-%m-%d %H:%M')
+    })
+    comment.replies = json.dumps(replies)
+    db.session.commit()
+    return jsonify({'success': True})
+
+# --- تسجيل دخول الإدارة ---
+@app.route('/api/admin/login', methods=['POST'])
+def api_admin_login():
+    data = request.get_json()
+    if data.get('code') == Config.ADMIN_CODE:
+        session['admin_logged_in'] = True
+        return jsonify({'success': True, 'message': 'مرحباً بك في لوحة الإدارة'})
+    return jsonify({'success': False, 'message': 'الرمز السري غير صحيح'}), 401
+
+@app.route('/api/admin/logout', methods=['POST'])
+def api_admin_logout():
+    session.pop('admin_logged_in', None)
+    return jsonify({'success': True})
+
+# --- فتح/إغلاق الكورسات لمشترك ---
+@app.route('/api/admin/toggle-course-access', methods=['POST'])
+def api_toggle_course_access():
+    if not session.get('admin_logged_in'):
+        return jsonify({'success': False}), 403
+    data = request.get_json()
+    subscriber = Subscriber.query.get_or_404(data['subscriber_id'])
+    unlocked = json.loads(subscriber.courses_unlocked) if subscriber.courses_unlocked != '{}' else {}
+    course_id = str(data['course_id'])
+    if course_id in unlocked:
+        del unlocked[course_id]
+    else:
+        unlocked[course_id] = True
+    subscriber.courses_unlocked = json.dumps(unlocked)
+    db.session.commit()
+    return jsonify({'success': True})
+
+# --- رفع فيديو لكورس ---
+@app.route('/api/upload/video', methods=['POST'])
+def api_upload_video():
+    if not session.get('admin_logged_in'):
+        return jsonify({'success': False}), 403
+
+    if 'video' not in request.files:
+        return jsonify({'success': False, 'message': 'لا يوجد ملف'}), 400
+
+    video = request.files['video']
+    course_id = request.form.get('course_id')
+    episode_num = request.form.get('episode_num', 1)
+
+    if video.filename == '':
+        return jsonify({'success': False, 'message': 'لا يوجد ملف'}), 400
+
+    if not allowed_file(video.filename, ALLOWED_VIDEO_EXTENSIONS):
+        return jsonify({'success': False, 'message': 'صيغة غير مدعومة'}), 400
+
+    # حفظ الفيديو باسم منظم
+    ext = video.filename.rsplit('.', 1)[1].lower()
+    filename = f'course{course_id}-ep{episode_num}.{ext}'
+    filepath = os.path.join(Config.VIDEOS_FOLDER, filename)
+    video.save(filepath)
+
+    # تسجيل في قاعدة البيانات
+    uploaded = UploadedFile(
+        filename=filename,
+        original_name=video.filename,
+        file_type='video',
+        course_id=course_id
+    )
+    db.session.add(uploaded)
+    db.session.commit()
+
+    return jsonify({
+        'success': True,
+        'message': 'تم رفع الفيديو بنجاح',
+        'filename': filename,
+        'path': f'/static/videos/{filename}'
+    })
+
+# --- رفع صورة ---
+@app.route('/api/upload/image', methods=['POST'])
+def api_upload_image():
+    if not session.get('admin_logged_in'):
+        return jsonify({'success': False}), 403
+
+    if 'image' not in request.files:
+        return jsonify({'success': False}), 400
+
+    image = request.files['image']
+    if image.filename == '' or not allowed_file(image.filename, ALLOWED_IMAGE_EXTENSIONS):
+        return jsonify({'success': False, 'message': 'صيغة غير مدعومة'}), 400
+
+    ext = image.filename.rsplit('.', 1)[1].lower()
+    filename = f"{uuid.uuid4().hex}.{ext}"
+    filepath = os.path.join(Config.IMAGES_FOLDER, filename)
+    image.save(filepath)
+
+    return jsonify({
+        'success': True,
+        'message': 'تم رفع الصورة بنجاح',
+        'filename': filename,
+        'path': f'/static/images/{filename}'
+    })
+
+# --- توليد محتوى بالذكاء الاصطناعي ---
+@app.route('/api/ai/generate-image', methods=['POST'])
+def api_ai_generate_image():
+    if not session.get('admin_logged_in'):
+        return jsonify({'success': False}), 403
+
+    data = request.get_json()
+    prompt = data.get('prompt', '')
+    if not prompt:
+        return jsonify({'success': False, 'message': 'أدخل وصف الصورة'}), 400
+
+    result = ai_gen.generate_image(prompt)
+    return jsonify(result)
+
+@app.route('/api/ai/generate-video', methods=['POST'])
+def api_ai_generate_video():
+    if not session.get('admin_logged_in'):
+        return jsonify({'success': False}), 403
+
+    data = request.get_json()
+    prompt = data.get('prompt', '')
+    if not prompt:
+        return jsonify({'success': False, 'message': 'أدخل وصف الفيديو'}), 400
+
+    result = ai_gen.generate_video(prompt)
+    return jsonify(result)
+
+# --- إحصائيات الإدارة ---
+@app.route('/api/admin/stats', methods=['GET'])
+def api_admin_stats():
+    if not session.get('admin_logged_in'):
+        return jsonify({'success': False}), 403
+    return jsonify({
+        'subscribers': Subscriber.query.count(),
+        'courses': Course.query.count(),
+        'comments': Comment.query.count(),
+        'uploads': UploadedFile.query.count()
+    })
+
+# --- جلب المشتركين ---
+@app.route('/api/admin/subscribers', methods=['GET'])
+def api_admin_subscribers():
+    if not session.get('admin_logged_in'):
+        return jsonify({'success': False}), 403
+    subscribers = Subscriber.query.order_by(Subscriber.created_at.desc()).all()
+    return jsonify([s.to_dict() for s in subscribers])
+
+# --- جلب الفيديوهات لكورس ---
+@app.route('/api/courses/<int:course_id>/videos', methods=['GET'])
+def api_course_videos(course_id):
+    videos = UploadedFile.query.filter_by(course_id=course_id, file_type='video').all()
+    return jsonify([{
+        'id': v.id,
+        'filename': v.filename,
+        'original_name': v.original_name,
+        'path': f'/static/videos/{v.filename}',
+        'uploaded_at': v.uploaded_at.strftime('%Y-%m-%d')
+    } for v in videos])
+
+# ===== تشغيل التطبيق =====
+if __name__ == '__main__':
+    print("\n" + "="*50)
+    print("🌐 منصة خالد سلمان الرقمية")
+    print("🚀 الخادم يعمل على: http://localhost:5000")
+    print("🔐 لوحة الإدارة: http://localhost:5000/admin")
+    print("="*50 + "\n")
+    app.run(debug=True, host='0.0.0.0', port=5000)</code><button class="copy-btn" onclick="copyCode(this)">نسخ</button></pre>
+</div>
+
+<!-- ===== STEP 5: AI GENERATOR ===== -->
+<div class="step-card">
+<div class="step-number">5</div>
+<h2>🤖 ملف توليد المحتوى بالذكاء الاصطناعي ai_generator.py</h2>
+<p style="color:#a0a0c0;margin-bottom:16px">هذا الملف يقوم بتوليد الصور والفيديوهات بالذكاء الاصطناعي:</p>
+<pre><code># ai_generator.py - مولد الصور والفيديوهات بالذكاء الاصطناعي
+import os
+import uuid
+import random
+from datetime import datetime
+from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+import cv2
+import json
+
+class AIGenerator:
+    """مولد المحتوى بالذكاء الاصطناعي"""
+
+    def __init__(self):
+        self.output_dir = os.path.join(os.path.dirname(__file__), 'generated')
+        self.image_dir = os.path.join(self.output_dir, 'images')
+        self.video_dir = os.path.join(self.output_dir, 'videos')
+        os.makedirs(self.image_dir, exist_ok=True)
+        os.makedirs(self.video_dir, exist_ok=True)
+
+    def generate_image(self, prompt):
+        """
+        توليد صورة بالذكاء الاصطناعي
+        - يستخدم Stable Diffusion إذا كان متاحاً
+        - أو يولد صورة برمجية كخيار بديل
+        """
+        try:
+            # الخيار 1: استخدام Stable Diffusion (إذا كان مثبتاً)
+            try:
+                from diffusers import StableDiffusionPipeline
+                import torch
+                pipe = StableDiffusionPipeline.from_pretrained(
+                    "runwayml/stable-diffusion-v1-5",
+                    torch_dtype=torch.float16
+                )
+                pipe = pipe.to("cuda")
+                filename = f"ai_{uuid.uuid4().hex[:8]}.png"
+                filepath = os.path.join(self.image_dir, filename)
+                image = pipe(prompt, num_inference_steps=20).images[0]
+                image.save(filepath)
+                return {
+                    'success': True,
+                    'message': 'تم توليد الصورة بنجاح (Stable Diffusion)',
+                    'filename': filename,
+                    'path': f'/generated/images/{filename}',
+                    'prompt': prompt
+                }
+            except ImportError:
+                pass  # Stable Diffusion غير مثبت، نستخدم الخيار البديل
+
+            # الخيار 2: توليد صورة برمجية (بدون مكتبات AI ثقيلة)
+            return self._generate_programmatic_image(prompt)
+
+        except Exception as e:
+            return {'success': False, 'message': f'خطأ: {str(e)}'}
+
+    def _generate_programmatic_image(self, prompt):
+        """توليد صورة برمجية بناءً على الوصف"""
+        width, height = 1024, 576
+        img = Image.new('RGB', (width, height), color=self._get_random_bg())
+        draw = ImageDraw.Draw(img)
+
+        # رسم عناصر عشوائية بناءً على الوصف
+        for _ in range(random.randint(5, 15)):
+            shape_type = random.choice(['circle', 'rectangle', 'triangle'])
+            color = self._get_random_color()
+            x, y = random.randint(0, width), random.randint(0, height)
+            size = random.randint(50, 200)
+
+            if shape_type == 'circle':
+                draw.ellipse([x, y, x+size, y+size], fill=color, outline=None)
+            elif shape_type == 'rectangle':
+                draw.rectangle([x, y, x+size, y+size//2], fill=color, outline=None)
+            else:
+                draw.polygon([
+                    (x, y+size), (x+size//2, y), (x+size, y+size)
+                ], fill=color)
+
+        # إضافة نص الوصف
+        try:
+            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 36)
+        except:
+            font = ImageFont.load_default()
+
+        # خلفية نص
+        bbox = draw.textbbox((0, 0), prompt, font=font)
+        text_w = bbox[2] - bbox[0]
+        draw.rectangle(
+            [width//2 - text_w//2 - 20, height - 80, width//2 + text_w//2 + 20, height - 20],
+            fill=(0, 0, 0, 180)
+        )
+        draw.text((width//2 - text_w//2, height - 75), prompt, fill=(255, 255, 255), font=font)
+
+        filename = f"ai_{uuid.uuid4().hex[:8]}.png"
+        filepath = os.path.join(self.image_dir, filename)
+        img.save(filepath)
+
+        return {
+            'success': True,
+            'message': 'تم توليد الصورة بنجاح (برمجي)',
+            'filename': filename,
+            'path': f'/generated/images/{filename}',
+            'prompt': prompt
+        }
+
+    def generate_video(self, prompt):
+        """
+        توليد فيديو بالذكاء الاصطناعي
+        - يستخدم ModelScope إذا كان متاحاً
+        - أو يولد فيديو متحرك كخيار بديل
+        """
+        try:
+            # الخيار 1: استخدام ModelScope (إذا كان مثبتاً)
+            try:
+                from diffusers import DiffusionPipeline
+                pipe = DiffusionPipeline.from_pretrained(
+                    "damo-vilab/text-to-video-ms-1.7b",
+                    torch_dtype=torch.float16, variant="fp16"
+                )
+                pipe.enable_model_cpu_offload()
+                filename = f"ai_{uuid.uuid4().hex[:8]}.mp4"
+                filepath = os.path.join(self.video_dir, filename)
+                video_frames = pipe(prompt, num_frames=16).frames[0]
+                # حفظ الفيديو
+                from moviepy.editor import ImageSequenceClip
+                clip = ImageSequenceClip(video_frames, fps=8)
+                clip.write_videofile(filepath)
+                return {
+                    'success': True,
+                    'message': 'تم توليد الفيديو (ModelScope)',
+                    'filename': filename,
+                    'path': f'/generated/videos/{filename}'
+                }
+            except ImportError:
+                pass
+
+            # الخيار 2: توليد فيديو متحرك برمجياً
+            return self._generate_programmatic_video(prompt)
+
+        except Exception as e:
+            return {'success': False, 'message': f'خطأ: {str(e)}'}
+
+    def _generate_programmatic_video(self, prompt):
+        """توليد فيديو متحرك برمجياً"""
+        filename = f"ai_{uuid.uuid4().hex[:8]}.mp4"
+        filepath = os.path.join(self.video_dir, filename)
+
+        # إنشاء فيديو 5 ثوانٍ
+        fps = 30
+        duration = 5
+        width, height = 640, 360
+        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+        out = cv2.VideoWriter(filepath, fourcc, fps, (width, height))
+
+        for frame in range(fps * duration):
+            img = np.zeros((height, width, 3), dtype=np.uint8)
+            # خلفية متدرجة
+            t = frame / (fps * duration)
+            for y in range(height):
+                r = int(255 * (y / height) * (0.5 + 0.5 * np.sin(t * 2 * np.pi)))
+                g = int(255 * (y / height) * (0.5 + 0.5 * np.cos(t * 2 * np.pi)))
+                b = int(255 * (1 - y / height))
+                img[y, :] = [b, g, r]
+
+            # أشكال متحركة
+            cx = int(width/2 + width/3 * np.sin(t * 4 * np.pi))
+            cy = int(height/2 + height/3 * np.cos(t * 3 * np.pi))
+            cv2.circle(img, (cx, cy), 50, (255, 255, 255), -1)
+
+            # نص
+            cv2.putText(img, prompt[:30], (20, height-30),
+                       cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+
+            out.write(img)
+
+        out.release()
+        return {
+            'success': True,
+            'message': 'تم توليد الفيديو برمجياً',
+            'filename': filename,
+            'path': f'/generated/videos/{filename}',
+            'prompt': prompt
+        }
+
+    def generate_course_thumbnail(self, course_title, course_icon='💻'):
+        """توليد صورة مصغرة لكورس"""
+        prompt = f"Professional course thumbnail for {course_title} {course_icon}, modern design, tech education"
+        return self.generate_image(prompt)
+
+    def _get_random_bg(self):
+        colors = [(10, 10, 26), (26, 26, 62), (15, 15, 40), (20, 10, 40)]
+        return random.choice(colors)
+
+    def _get_random_color(self):
+        return (random.randint(50, 255), random.randint(50, 255), random.randint(50, 255))</code><button class="copy-btn" onclick="copyCode(this)">نسخ</button></pre>
+</div>
+
+<!-- ===== STEP 6: TEMPLATES ===== -->
+<div class="step-card">
+<div class="step-number">6</div>
+<h2>📄 ملفات القوالب HTML</h2>
+<p style="color:#a0a0c0;margin-bottom:16px">ضع ملفات HTML في مجلد <code>templates/</code>:</p>
+
+<h3>6.1 ملف index.html</h3>
+<pre><code>&lt;!-- templates/index.html - الصفحة الرئيسية --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;منصة خالد سلمان الرقمية&lt;/title&gt;
+    &lt;link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"&gt;
+    &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"&gt;&lt;/script&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- ضع هنا كود الواجهة الأمامية الكامل (الكود الذي كتبته سابقاً) --&gt;
+    &lt;!-- مع تعديل الروابط لتستخدم Flask --&gt;
+
+    &lt;script src="{{ url_for('static', filename='js/main.js') }}"&gt;&lt;/script&gt;
+    &lt;script&gt;
+        // ===== ربط الواجهة الأمامية مع Flask Backend =====
+
+        // تحميل الكورسات من الخادم
+        async function loadCoursesFromServer() {
+            try {
+                const response = await fetch('/api/courses');
+                const courses = await response.json();
+                // استخدم هذه البيانات لعرض الكورسات
+                console.log('الكورسات المحملة:', courses);
+            } catch (e) {
+                console.error('خطأ في تحميل الكورسات:', e);
+            }
+        }
+
+        // تسجيل اشتراك جديد
+        async function subscribeToServer(data) {
+            try {
+                const response = await fetch('/api/subscribe', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showToast(result.message);
+                    // فتح واتساب
+                    const waUrl = 'https://wa.me/967783701365?text=' +
+                        encodeURIComponent('🔔 اشتراك جديد:\n👤 ' + data.name +
+                        '\n📧 ' + data.email + '\n📱 ' + data.phone);
+                    window.open(waUrl, '_blank');
+                }
+                return result;
+            } catch (e) {
+                showToast('خطأ في الاتصال بالخادم', 'error');
+            }
+        }
+
+        // تحميل التعليقات
+        async function loadCommentsFromServer() {
+            const response = await fetch('/api/comments');
+            return await response.json();
+        }
+
+        // إضافة تعليق
+        async function addCommentToServer(data) {
+            const response = await fetch('/api/comments', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            return await response.json();
+        }
+
+        // تحميل عند بدء الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCoursesFromServer();
+            AOS.init({duration: 800, once: true});
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code><button class="copy-btn" onclick="copyCode(this)">نسخ</button></pre>
+
+<h3>6.2 ملف admin.html</h3>
+<pre><code>&lt;!-- templates/admin.html - صفحة الإدارة --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;لوحة الإدارة - منصة خالد سلمان&lt;/title&gt;
+    &lt;link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"&gt;
+    &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="max-w-7xl mx-auto p-8"&gt;
+        &lt;h1 class="text-3xl font-bold mb-8 text-gradient"&gt;🛡️ لوحة التحكم الإدارية&lt;/h1&gt;
+
+        &lt;!-- رفع فيديو --&gt;
+        &lt;div class="glass-card mb-8"&gt;
+            &lt;h2 class="text-xl font-bold mb-4"&gt;📹 رفع فيديو لكورس&lt;/h2&gt;
+            &lt;form id="uploadVideoForm" class="space-y-4"&gt;
+                &lt;select id="videoCourseId" class="form-input"&gt;
+                    &lt;option value=""&gt;اختر الكورس&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;input type="number" id="videoEpisode" placeholder="رقم الحلقة" class="form-input"&gt;
+                &lt;input type="file" id="videoFile" accept="video/*" class="form-input"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;رفع الفيديو&lt;/button&gt;
+            &lt;/form&gt;
+            &lt;div id="uploadProgress" class="hidden mt-4"&gt;
+                &lt;div class="progress-bar"&gt;
+                    &lt;div class="progress-fill" id="uploadProgressBar" style="width:0%"&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;p id="uploadStatus" class="text-sm mt-2"&gt;جاري الرفع...&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- رفع صورة --&gt;
+        &lt;div class="glass-card mb-8"&gt;
+            &lt;h2 class="text-xl font-bold mb-4"&gt;🖼️ رفع صورة&lt;/h2&gt;
+            &lt;form id="uploadImageForm"&gt;
+                &lt;input type="file" id="imageFile" accept="image/*" class="form-input"&gt;
+                &lt;button type="submit" class="btn btn-primary mt-4"&gt;رفع الصورة&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+
+        &lt;!-- توليد محتوى بالذكاء الاصطناعي --&gt;
+        &lt;div class="glass-card mb-8"&gt;
+            &lt;h2 class="text-xl font-bold mb-4"&gt;🤖 توليد محتوى بالذكاء الاصطناعي&lt;/h2&gt;
+            &lt;div class="space-y-4"&gt;
+                &lt;textarea id="aiPrompt" rows="3" placeholder="اكتب وصف الصورة أو الفيديو المطلوب..." class="form-textarea"&gt;&lt;/textarea&gt;
+                &lt;div class="flex gap-4"&gt;
+                    &lt;button onclick="generateAIImage()" class="btn btn-primary"&gt;🖼️ توليد صورة&lt;/button&gt;
+                    &lt;button onclick="generateAIVideo()" class="btn btn-secondary"&gt;🎬 توليد فيديو&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div id="aiResult" class="mt-4"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- إحصائيات --&gt;
+        &lt;div class="grid grid-cols-4 gap-4 mb-8" id="adminStats"&gt;
+            &lt;div class="glass-card text-center"&gt;
+                &lt;div class="text-3xl font-black text-gradient" id="statSubscribers"&gt;0&lt;/div&gt;
+                &lt;div class="text-sm text-muted"&gt;مشترك&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="glass-card text-center"&gt;
+                &lt;div class="text-3xl font-black text-gradient" id="statCourses"&gt;0&lt;/div&gt;
+                &lt;div class="text-sm text-muted"&gt;كورس&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="glass-card text-center"&gt;
+                &lt;div class="text-3xl font-black text-gradient" id="statComments"&gt;0&lt;/div&gt;
+                &lt;div class="text-sm text-muted"&gt;تعليق&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="glass-card text-center"&gt;
+                &lt;div class="text-3xl font-black text-gradient" id="statUploads"&gt;0&lt;/div&gt;
+                &lt;div class="text-sm text-muted"&gt;ملف مرفوع&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        // رفع فيديو
+        document.getElementById('uploadVideoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('video', document.getElementById('videoFile').files[0]);
+            formData.append('course_id', document.getElementById('videoCourseId').value);
+            formData.append('episode_num', document.getElementById('videoEpisode').value);
+
+            document.getElementById('uploadProgress').classList.remove('hidden');
+
+            try {
+                const xhr = new XMLHttpRequest();
+                xhr.open('POST', '/api/upload/video');
+
+                xhr.upload.addEventListener('progress', (e) => {
+                    if (e.lengthComputable) {
+                        const pct = Math.round((e.loaded / e.total) * 100);
+                        document.getElementById('uploadProgressBar').style.width = pct + '%';
+                        document.getElementById('uploadStatus').textContent = `جاري الرفع: ${pct}%`;
+                    }
+                });
+
+                xhr.onload = () => {
+                    const result = JSON.parse(xhr.responseText);
+                    if (result.success) {
+                        document.getElementById('uploadStatus').textContent = '✅ تم الرفع بنجاح!';
+                        document.getElementById('uploadStatus').style.color = '#10B981';
+                    }
+                };
+
+                xhr.send(formData);
+            } catch (err) {
+                document.getElementById('uploadStatus').textContent = '❌ خطأ في الرفع';
+                document.getElementById('uploadStatus').style.color = '#EF4444';
+            }
+        });
+
+        // رفع صورة
+        document.getElementById('uploadImageForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('image', document.getElementById('imageFile').files[0]);
+
+            const response = await fetch('/api/upload/image', {method: 'POST', body: formData});
+            const result = await response.json();
+            alert(result.success ? '✅ تم رفع الصورة' : '❌ فشل الرفع');
+        });
+
+        // توليد صورة بالذكاء الاصطناعي
+        async function generateAIImage() {
+            const prompt = document.getElementById('aiPrompt').value;
+            if (!prompt) { alert('أدخل وصف الصورة'); return; }
+
+            document.getElementById('aiResult').innerHTML = '&lt;p class="text-center"&gt;🤖 جاري التوليد...&lt;/p&gt;';
+
+            const response = await fetch('/api/ai/generate-image', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({prompt})
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                document.getElementById('aiResult').innerHTML = `
+                    &lt;div class="text-center"&gt;
+                        &lt;img src="${result.path}" class="max-w-full rounded-lg" /&gt;
+                        &lt;p class="mt-2 text-sm text-muted"&gt;${result.message}&lt;/p&gt;
+                    &lt;/div&gt;`;
+            }
+        }
+
+        // توليد فيديو بالذكاء الاصطناعي
+        async function generateAIVideo() {
+            const prompt = document.getElementById('aiPrompt').value;
+            if (!prompt) { alert('أدخل وصف الفيديو'); return; }
+
+            document.getElementById('aiResult').innerHTML = '&lt;p class="text-center"&gt;🎬 جاري التوليد... قد يستغرق بضع دقائق&lt;/p&gt;';
+
+            const response = await fetch('/api/ai/generate-video', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({prompt})
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                document.getElementById('aiResult').innerHTML = `
+                    &lt;div class="text-center"&gt;
+                        &lt;video controls class="max-w-full rounded-lg"&gt;
+                            &lt;source src="${result.path}" type="video/mp4"&gt;
+                        &lt;/video&gt;
+                        &lt;p class="mt-2 text-sm text-muted"&gt;${result.message}&lt;/p&gt;
+                    &lt;/div&gt;`;
+            }
+        }
+
+        // تحميل الإحصائيات
+        async function loadAdminStats() {
+            const response = await fetch('/api/admin/stats');
+            const stats = await response.json();
+            document.getElementById('statSubscribers').textContent = stats.subscribers;
+            document.getElementById('statCourses').textContent = stats.courses;
+            document.getElementById('statComments').textContent = stats.comments;
+            document.getElementById('statUploads').textContent = stats.uploads;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAdminStats);
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code><button class="copy-btn" onclick="copyCode(this)">نسخ</button></pre>
+</div>
+
+<!-- ===== STEP 7: STATIC FILES ===== -->
+<div class="step-card">
+<div class="step-number">7</div>
+<h2>📁 ملفات CSS و JavaScript</h2>
+<p style="color:#a0a0c0;margin-bottom:16px">ضع الكود الكامل للواجهة الأمامية في:</p>
+<ul style="color:#a0a0c0;padding-right:24px;list-style:none">
+    <li style="margin-bottom:8px"><code>static/css/style.css</code> ← كل كود CSS</li>
+    <li><code>static/js/main.js</code> ← كل كود JavaScript مع تعديلات الربط أدناه</li>
+</ul>
+
+<h3 style="margin-top:24px">تعديلات main.js للربط مع Flask:</h3>
+<pre><code>// static/js/main.js - ربط الواجهة الأمامية مع Flask Backend
+
+// ===== دالة الاشتراك - ربط مع Flask =====
+async function handleSubscribe() {
+    const name = document.getElementById('subName').value.trim();
+    const email = document.getElementById('subEmail').value.trim();
+    const phone = document.getElementById('subPhone').value.trim();
+    const country = document.getElementById('subCountry').value || 'غير محدد';
+    const plan = document.getElementById('subPlan').value;
+
+    if (!name || !email || !phone) {
+        showToast('الرجاء ملء جميع الحقول المطلوبة', 'error');
+        return;
+    }
+
+    // إرسال إلى Flask Backend
+    const result = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone, country, plan })
+    }).then(r => r.json());
+
+    if (result.success) {
+        showToast('🎉 ' + result.message);
+        // فتح واتساب
+        const waUrl = 'https://wa.me/967783701365?text=' +
+            encodeURIComponent('🔔 اشتراك جديد\n👤 ' + name + '\n📧 ' + email + '\n📱 ' + phone + '\n🌍 ' + country);
+        setTimeout(() => window.open(waUrl, '_blank'), 1000);
+        closeModal('subscribeModal');
+        // إعادة تحميل الكورسات
+        loadCoursesFromServer();
+    } else {
+        showToast(result.message, 'error');
+    }
+}
+
+// ===== تسجيل دخول الإدارة =====
+async function checkAdmin() {
+    const code = document.getElementById('adminCode').value;
+    const response = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code })
+    });
+    const result = await response.json();
+    if (result.success) {
+        closeModal('adminLoginModal');
+        showToast('🔐 مرحباً بك في لوحة الإدارة');
+        window.location.href = '/admin';
+    } else {
+        showToast(result.message, 'error');
+    }
+}
+
+// ===== تحميل الكورسات من الخادم =====
+async function loadCoursesFromServer() {
+    try {
+        const response = await fetch('/api/courses');
+        const courses = await response.json();
+        const grid = document.getElementById('coursesGrid');
+        if (!grid) return;
+
+        grid.innerHTML = courses.map((c, idx) => `
+            &lt;div class="course-card" data-aos="fade-up" data-aos-delay="${idx*100}"&gt;
+                &lt;div class="course-card-header"&gt;
+                    &lt;div class="course-icon"&gt;${c.icon}&lt;/div&gt;
+                    &lt;span class="course-free-badge ${c.is_free ? 'free' : 'locked'}"&gt;
+                        ${c.is_free ? '🎁 مجاني' : '🔒 للمشتركين'}
+                    &lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="course-card-body"&gt;
+                    &lt;h3 class="course-title"&gt;${c.title}&lt;/h3&gt;
+                    &lt;p class="course-desc"&gt;${c.description}&lt;/p&gt;
+                    &lt;div class="course-footer"&gt;
+                        &lt;button onclick="openCourseEpisodes(${c.id})" class="btn btn-primary btn-sm" style="flex:1"&gt;
+                            &lt;i class="fas fa-play"&gt;&lt;/i&gt; عرض الحلقات
+                        &lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        `).join('');
+    } catch (e) {
+        console.error('خطأ في تحميل الكورسات:', e);
+    }
+}
+
+// ===== تحميل التعليقات من الخادم =====
+async function loadCommentsFromServer() {
+    try {
+        const response = await fetch('/api/comments');
+        const comments = await response.json();
+        const container = document.getElementById('commentsList');
+        if (!container) return;
+
+        container.innerHTML = comments.map(c => `
+            &lt;div class="comment-item glass-card"&gt;
+                &lt;div class="comment-header"&gt;
+                    &lt;div class="comment-avatar"&gt;${c.name.charAt(0)}&lt;/div&gt;
+                    &lt;div&gt;&lt;div class="comment-author"&gt;${c.name}&lt;/div&gt;&lt;div class="comment-time"&gt;${c.created_at}&lt;/div&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;p class="comment-text"&gt;${c.message}&lt;/p&gt;
+            &lt;/div&gt;
+        `).join('');
+    } catch (e) {
+        console.error('خطأ في تحميل التعليقات:', e);
+    }
+}
+
+// ===== إضافة تعليق عبر الخادم =====
+async function addComment() {
+    const name = document.getElementById('commentName').value.trim() || 'زائر';
+    const email = document.getElementById('commentEmail').value.trim() || '';
+    const msg = document.getElementById('commentInput').value.trim();
+    if (!msg) { showToast('الرجاء كتابة تعليق', 'error'); return; }
+
+    const result = await fetch('/api/comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message: msg })
+    }).then(r => r.json());
+
+    if (result.success) {
+        showToast('تم إضافة تعليقك بنجاح! 💬');
+        document.getElementById('commentInput').value = '';
+        loadCommentsFromServer();
+    }
+}
+
+// ===== تشغيل عند تحميل الصفحة =====
+document.addEventListener('DOMContentLoaded', () => {
+    loadCoursesFromServer();
+    loadCommentsFromServer();
+});</code><button class="copy-btn" onclick="copyCode(this)">نسخ</button></pre>
+</div>
+
+<!-- ===== STEP 8: HOW TO RUN ===== -->
+<div class="step-card">
+<div class="step-number">8</div>
+<h2>🚀 طريقة التشغيل خطوة بخطوة</h2>
+
+<div class="highlight-box">
+<strong>الخطوة 1: تثبيت Python</strong><br>
+تأكد من تثبيت Python 3.8+ من <a href="https://python.org" style="color:var(--secondary)">python.org</a><br>
+تحقق بالكتابة في terminal: <code>python --version</code>
+</div>
+
+<div class="highlight-box">
+<strong>الخطوة 2: إنشاء البيئة الافتراضية</strong>
+<pre><code>cd khalid_platform
+python -m venv venv
+# على Windows:
+venv\Scripts\activate
+# على Mac/Linux:
+source venv/bin/activate</code><button class="copy-btn" onclick="copyCode(this)">نسخ</button></pre>
+</div>
+
+<div class="highlight-box">
+<strong>الخطوة 3: تثبيت المكتبات</strong>
+<pre><code>pip install -r requirements.txt</code><button class="copy-btn" onclick="copyCode(this)">نسخ</button></pre>
+</div>
+
+<div class="highlight-box">
+<strong>الخطوة 4: وضع الملفات</strong><br>
+تأكد أن جميع الملفات في أماكنها الصحيحة حسب الهيكل في الخطوة 1
+</div>
+
+<div class="highlight-box">
+<strong>الخطوة 5: تشغيل الخادم</strong>
+<pre><code>python app.py</code><button class="copy-btn" onclick="copyCode(this)">نسخ</button></pre>
+سيظهر:<br>
+<code>🌐 منصة خالد سلمان الرقمية</code><br>
+<code>🚀 الخادم يعمل على: http://localhost:5000</code>
+</div>
+
+<div class="highlight-box">
+<strong>الخطوة 6: فتح المتصفح</strong><br>
+• الصفحة الرئيسية: <code>http://localhost:5000</code><br>
+• لوحة الإدارة: <code>http://localhost:5000/admin</code> (الرمز: khalidsalman714094812)
+</div>
+</div>
+
+<!-- ===== STEP 9: API REFERENCE ===== -->
+<div class="step-card">
+<div class="step-number">9</div>
+<h2>📡 مرجع API الكامل</h2>
+<table style="width:100%;border-collapse:collapse;margin-top:16px">
+<thead>
+<tr style="background:rgba(108,99,255,0.1)">
+<th style="padding:12px;text-align:right;border:1px solid rgba(255,255,255,0.1)">الطريقة</th>
+<th style="padding:12px;text-align:right;border:1px solid rgba(255,255,255,0.1)">الرابط</th>
+<th style="padding:12px;text-align:right;border:1px solid rgba(255,255,255,0.1)">الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code style="color:#10B981">GET</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code>/</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)">الصفحة الرئيسية</td></tr>
+<tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code style="color:#10B981">GET</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code>/api/courses</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)">جلب جميع الكورسات</td></tr>
+<tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code style="color:#F59E0B">POST</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code>/api/subscribe</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)">تسجيل مشترك جديد</td></tr>
+<tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code style="color:#F59E0B">POST</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code>/api/upload/video</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)">رفع فيديو (إدارة)</td></tr>
+<tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code style="color:#F59E0B">POST</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code>/api/upload/image</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)">رفع صورة (إدارة)</td></tr>
+<tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code style="color:#F59E0B">POST</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code>/api/ai/generate-image</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)">توليد صورة بالذكاء الاصطناعي</td></tr>
+<tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code style="color:#F59E0B">POST</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code>/api/ai/generate-video</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)">توليد فيديو بالذكاء الاصطناعي</td></tr>
+<tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code style="color:#F59E0B">POST</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code>/api/admin/login</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)">تسجيل دخول الإدارة</td></tr>
+<tr><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code style="color:#10B981">GET</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)"><code>/api/admin/stats</code></td><td style="padding:10px;border:1px solid rgba(255,255,255,0.05)">إحصائيات المنصة</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ===== STEP 10: FLOW DIAGRAM ===== -->
+<div class="step-card">
+<div class="step-number">10</div>
+<h2>🔄 كيف تعمل المنصة - مخطط التدفق</h2>
+<div class="highlight-box" style="text-align:center;padding:32px">
+<div style="font-size:1.1rem;line-height:2.5">
+<span style="background:rgba(108,99,255,0.2);padding:8px 16px;border-radius:8px">🌐 المتصفح (Frontend)</span>
+<br>⬇️ <code style="color:#10B981">fetch('/api/...')</code><br>
+<span style="background:rgba(0,217,255,0.2);padding:8px 16px;border-radius:8px">🐍 Flask Server (app.py)</span>
+<br>⬇️ <code style="color:#F59E0B">SQLAlchemy queries</code><br>
+<span style="background:rgba(245,158,11,0.2);padding:8px 16px;border-radius:8px">🗄️ SQLite Database</span>
+<br>⬇️ <code style="color:#10B981">JSON response</code><br>
+<span style="background:rgba(108,99,255,0.2);padding:8px 16px;border-radius:8px">📱 عرض النتائج للمستخدم</span>
+</div>
+</div>
+
+<div class="warning-box">
+<strong>⚠️ ملاحظات مهمة:</strong>
+<ul style="padding-right:24px;margin-top:8px">
+<li>الفيديوهات توضع في مجلد <code>static/videos/</code> وتُعرض مباشرة</li>
+<li>الصور توضع في <code>static/images/</code> وتُربط بالصفحات</li>
+<li>قاعدة البيانات <code>platform.db</code> تُنشأ تلقائياً</li>
+<li>المحتوى المولد بالذكاء الاصطناعي يُحفظ في <code>generated/</code></li>
+<li>رمز الإدارة: <code>khalidsalman714094812</code></li>
+</ul>
+</div>
+</div>
+
+</div>
+
+<script>
+function copyCode(btn) {
+    const code = btn.parentElement.querySelector('code').textContent;
+    navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = '✅ تم النسخ!';
+        setTimeout(() => btn.textContent = 'نسخ', 2000);
+    });
+}
+</script>
+</body>
+</html>
+```
